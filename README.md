@@ -1,27 +1,31 @@
 # 基于SpringBoot+Vue的智慧公交运行管理系统
 
-![Java](https://img.shields.io/badge/-Java-007396?style=flat-square&logo=java&logoColor=white) ![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue](https://img.shields.io/badge/-Vue-4FC08D?style=flat-square&logo=vue.js&logoColor=white) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) 
+![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![MyBatis](https://img.shields.io/badge/-MyBatis-000000?style=flat-square&logo=mybatis&logoColor=white) 
 
 ## 项目介绍
 
-SmartBus 是一款智慧公交运行管理系统，提供公交线路、站点、车辆、司机等基础数据的综合管理功能，支持公交运行日常调度、实时运行状态监控可视化分析以及数据统计，旨在借助信息化手段提高公交运营效率，实现智能化调度与管理。
+本系统是一款面向城市公交运营调度与后台管理场景的智慧公交运行管理平台，针对传统公交基础台账分散、线路站点编排繁琐、人工排班调度效率低以及在途车辆运行状态难以实时掌握等痛点，将线路与站点管理、车辆与司机资产绑定、日常发车与完工回场调度、实时运行监控可视化以及线路运营健康评估整合于统一前后端分离工程中，构建“基础配置—线路编排—排班调度—实时监控—智能运维”的完整运营闭环。
 
-**适合毕设，课设，学习使用！**
+系统采用 SpringBoot + Vue3 前后端分离架构，结合 Spring Security 与 JWT 实现无状态鉴权与角色权限隔离，支持管理员（ADMIN）与调度员（DISPATCHER）协同作业；内置站点经纬度与上下行站序编排、手动发车与自动班次生成、完工收车资源释放及脏数据清理归档等核心业务规则，适合作为毕业设计、课程设计与智慧交通信息化实践参考。
 
 ## 主要功能模块
 
-- **系统与权限管理**：用户管理、角色管理、菜单权限管理、操作日志
-- **公交基础信息管理**：线路管理、站点管理、车辆管理、司机管理
-- **线路站点关联编排**：站点停靠顺序配置
-- **运行调度管理**：排班调度、出车/收车管理
-- **实时监控大屏**：车辆实时定位、线路运行追踪、运营统计报表
-- **智能运营管理**：线路运营健康状况评估、自动班次生成
+- **统一认证与权限管理**：支持管理员（ADMIN）与调度员（DISPATCHER）账号登录退出，基于 Spring Security + JWT 无状态令牌校验与用户/角色/菜单权限控制，并留存系统操作日志
+- **首页运行数据看板**：实时汇总今日发车总班次、累计运行里程、在线运营车辆与全市公交线路运行状态概览，帮助调度人员快速掌握全局运营态势
+- **公交站点信息管理**：支持站点的分页检索、新增、编辑与注销删除，维护站点名称及地理经纬度坐标，为线路站点编排与大屏轨迹展示提供基础坐标数据
+- **公交线路基础管理**：支持线路代码、名称及首末班运营时间等基础规则的增删改查与关键字检索，提供全量线路下拉数据支撑车辆与调度绑定
+- **线路站点关联编排**：支持按指定线路维护途经站点集合及上下行停靠顺序，动态调整站序后实时同步至调度运行与实时监控轨迹展示
+- **车辆资产与线路绑定**：支持新增购置车辆登记、车牌号与所属线路维护、车辆与司机绑定及变更调整，支持按线路与关键字分页筛选和报废移除
+- **公交司机档案管理**：支持司机姓名、联系方式及在职/休假等服务状态的录入、修改与离职移除，实现司乘人员与运营车辆的规范化联动管理
+- **日常排班与出车调度**：支持调度员手动选车派发发车任务、登记班次完工回场并释放车辆与司机资源，支持按线路与状态分页查询运行记录及清理错误调度历史
+- **实时监控可视化大屏**：基于站点经纬度坐标动态展示全路网在线公交车辆实时位置与运行明细，支持按单一线路细化追踪车距分布并联动展示发车动态与运量里程统计报表
+- **智能运营与健康评估**：支持遍历评估全市及单条线路的运营健康状况与评分，提供按时间间隔自动生成模拟班次及运维级脏数据清理归档功能
 
 ## 技术架构
 
-- 后端：Spring Boot 2.6 + MyBatis Plus + Spring Security + JWT
-- 前端：Vue 3 + TypeScript + Vite + Element Plus + Pinia
-- 数据库：MySQL 8.x
+- **后端**：Spring Boot 2.6.13 + MyBatis-Plus 3.5.1 + Spring Security + JWT + Lombok
+- **前端**：Vue 3.5 + TypeScript + Vue Router 4 + Pinia + Element Plus + Vite
+- **数据库**：MySQL 8.0
 
 <!-- screenshots-start -->
 ## 系统截图
@@ -42,13 +46,15 @@ SmartBus 是一款智慧公交运行管理系统，提供公交线路、站点�
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/8-%E8%BF%90%E8%A1%8C%E8%BD%A6%E8%BE%86%E6%98%8E%E7%BB%86.png" alt="8-运行车辆明细" width="600" />
 
-<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
-
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/%E8%AE%BA%E6%96%87%E5%9B%BE1.png" alt="论文图1" width="600" />
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/%E8%AE%BA%E6%96%87%E5%9B%BE2.png" alt="论文图2" width="600" />
 
+<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
+
 <!-- screenshots-end -->
+
+---
 
 ## 接毕业设计和论文
 
