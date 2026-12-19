@@ -11,7 +11,7 @@
 ## 主要功能模块
 
 - **统一认证与权限管理**：支持管理员（ADMIN）与调度员（DISPATCHER）账号登录退出，基于 Spring Security + JWT 无状态令牌校验与用户/角色/菜单权限控制，并留存系统操作日志
-- **首页运行数据看板**：实时汇总今日发车总班次、累计运行里程、在线运营车辆与全市公交线路运行状态概览，帮助调度人员快速掌握全局运营态势
+- **首页运行数据看板**：实时汇总线路、站点、车辆、司机核心指标，并集成 ECharts 多维统计图表（各线路运力与班次对比、车辆占比环形图、发车时段分布趋势、运营状态分布），帮助调度人员快速掌握全局态势
 - **公交站点信息管理**：支持站点的分页检索、新增、编辑与注销删除，维护站点名称及地理经纬度坐标，为线路站点编排与大屏轨迹展示提供基础坐标数据
 - **公交线路基础管理**：支持线路代码、名称及首末班运营时间等基础规则的增删改查与关键字检索，提供全量线路下拉数据支撑车辆与调度绑定
 - **线路站点关联编排**：支持按指定线路维护途经站点集合及上下行停靠顺序，动态调整站序后实时同步至调度运行与实时监控轨迹展示
@@ -24,7 +24,7 @@
 ## 技术架构
 
 - **后端**：Spring Boot 2.6.13 + MyBatis-Plus 3.5.1 + Spring Security + JWT + Lombok
-- **前端**：Vue 3.5 + TypeScript + Vue Router 4 + Pinia + Element Plus + Vite
+- **前端**：Vue 3.5 + TypeScript + Vue Router 4 + Pinia + Element Plus + ECharts + Vite
 - **数据库**：MySQL 8.0
 
 <!-- screenshots-start -->
@@ -32,7 +32,7 @@
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/1-%E7%99%BB%E5%BD%95%E9%A1%B5%E9%9D%A2.png" alt="1-登录页面" width="600" />
 
-<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/2-%E7%B3%BB%E7%BB%9F%E9%A6%96%E9%A1%B5.png" alt="2-系统首页" width="600" />
+<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/%E7%B3%BB%E7%BB%9F%E9%A6%96%E9%A1%B5.png" alt="系统首页" width="600" />
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartbus/3-%E8%BF%90%E8%A1%8C%E7%9B%91%E6%8E%A7.png" alt="3-运行监控" width="600" />
 
